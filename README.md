@@ -1,3 +1,13 @@
+---
+title: Anemia Check
+emoji: 🩸
+colorFrom: red
+colorTo: pink
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Anemia Check — الفرونت والباك والموديل
 
 | المجلد | المحتوى |

@@ -1,17 +1,18 @@
-#!/bin/sh
+#!/bin/bash
 # Starts the three parts of Anemia Check inside one container:
 #   1. fix4 ML model   -> http://127.0.0.1:5000 (never exposed outside)
 #   2. Express backend -> http://127.0.0.1:3000
 #   3. Frontend server -> 0.0.0.0:$PORT (serves dist/ and proxies /api to the backend)
 set -e
+APP="$HOME/app"
 
-/opt/ml-venv/bin/python /app/ml/server.py &
+"$HOME/ml-venv/bin/python" "$APP/ml/server.py" &
 ML_PID=$!
 
-node /app/backend/src/server.js &
+node "$APP/backend/src/server.js" &
 BE_PID=$!
 
-node /app/frontend/server.js &
+node "$APP/frontend/server.js" &
 FE_PID=$!
 
 # If any process dies, stop the rest so the platform restarts the container.

@@ -1,0 +1,9 @@
+# Slim serving-only requirements for small free tiers (PythonAnywhere 512MB disk).
+# Training extras (pandas, openpyxl) are dropped; anemia_lib imports them lazily.
+# The saved models were created with scikit-learn 1.7.2 and do not load with newer releases.
+# Python 3.10 - 3.13.
+scikit-learn==1.7.2
+numpy>=2.0,<2.4
+scipy>=1.14,<1.17
+opencv-python-headless>=4.10,<5
+joblib>=1.4,<2

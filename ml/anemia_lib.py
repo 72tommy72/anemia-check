@@ -1,6 +1,10 @@
 """Shared code: image loading, pixel segmenter, Lab features, WHO labels."""
 import os, re, json, glob
-import numpy as np, cv2, pandas as pd
+import numpy as np, cv2
+try:  # pandas is only needed for training/evaluation, not for serving predictions
+    import pandas as pd
+except ImportError:  # slim runtime installs (e.g. PythonAnywhere free tier) skip it
+    pd = None
 from scipy import ndimage as ndi
 
 SEG_SIDE = 320  # longest side used for segmentation and colour features
