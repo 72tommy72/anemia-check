@@ -12,7 +12,10 @@ export const callLocalModel = async (imageBase64, deadline) => {
   try {
     response = await fetch(new URL('/predict', config.localModel.url), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(config.localModel.apiKey ? { 'X-Model-Key': config.localModel.apiKey } : {}),
+      },
       body: JSON.stringify({ image: imageBase64 }),
       signal: AbortSignal.timeout(remaining),
     });

@@ -94,6 +94,8 @@ const envSchema = Joi.object({
   // "local" uses the fix4 model served by ml/server.py instead of Roboflow.
   MODEL_PROVIDER: Joi.string().valid('roboflow', 'local').default('roboflow'),
   LOCAL_MODEL_URL: Joi.string().uri({ scheme: ['http', 'https'] }).default('http://127.0.0.1:5000'),
+  // Optional shared secret sent as X-Model-Key when the model server is publicly reachable.
+  LOCAL_MODEL_API_KEY: Joi.string().allow('').default(''),
   LOCAL_ANEMIA_MIN_CONFIDENCE: Joi.number().min(0).max(1).default(0),
   ROBOFLOW_API_KEY: Joi.string().allow(''),
   // Roboflow's unified Serverless API. The task-specific hosts used by v1
@@ -288,7 +290,7 @@ export const buildConfig = (source = process.env) => {
       ),
     },
     modelProvider: value.MODEL_PROVIDER,
-    localModel: { url: value.LOCAL_MODEL_URL, minConfidence: value.LOCAL_ANEMIA_MIN_CONFIDENCE },
+    localModel: { url: value.LOCAL_MODEL_URL, apiKey: value.LOCAL_MODEL_API_KEY, minConfidence: value.LOCAL_ANEMIA_MIN_CONFIDENCE },
     roboflow: (() => {
       const eyeModelUrl = modelUrl(
         value.ROBOFLOW_EYE_MODEL_URL,
