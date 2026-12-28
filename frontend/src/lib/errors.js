@@ -30,6 +30,7 @@ function arabicDetail({ field, message }) {
 
 const MESSAGES = {
   NETWORK_ERROR: 'Cannot reach the server. Check your connection and try again.',
+  TIMEOUT: 'The server took too long to answer. Try again in a moment.',
   API_UNREACHABLE: 'The server is not running. Start the API and try again.',
   INVALID_CREDENTIALS: 'Invalid email or password.',
   ACCOUNT_NOT_CONFIRMED: 'Please confirm your email before logging in.',

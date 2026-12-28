@@ -131,6 +131,8 @@ export default {
   'Resend in 0:{seconds}': 'إعادة الإرسال بعد 0:{seconds}',
   'Resend email': 'أعد إرسال البريد',
   'Back to log in': 'العودة لتسجيل الدخول',
+  "Let's get you back in.": 'لنُعِدك إلى حسابك.',
+  "We'll email you a 6-digit code to reset your password.": 'سنرسل كودًا من 6 أرقام إلى بريدك لإعادة تعيين كلمة المرور.',
   'Can’t find it? Check your spam or promotions folder, or ensure {email} is typed correctly.':
     'لم تجد الرسالة؟ راجع مجلد الرسائل غير المرغوبة أو العروض، وتأكد من كتابة {email} بشكل صحيح.',
   'Use a different email': 'استخدم بريدًا آخر',

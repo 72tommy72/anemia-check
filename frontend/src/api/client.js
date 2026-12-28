@@ -23,9 +23,16 @@ export class ApiError extends Error {
 
 const SESSION_OVER = ['REFRESH_TOKEN_INVALID', 'REFRESH_TOKEN_REUSED', 'SESSION_REVOKED', 'TOKEN_INVALID'];
 
+/** A request that never answers must fail loudly instead of leaving the form busy forever. */
+const REQUEST_TIMEOUT_MS = 20_000;
+
 async function send(path, { method = 'GET', body, headers = {}, signal } = {}) {
   // The server uses Accept-Language for emails sent before sign-in.
-  const init = { method, signal, credentials: 'include', headers: { 'Accept-Language': getLanguage(), ...headers } };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const forwardAbort = () => controller.abort();
+  signal?.addEventListener('abort', forwardAbort);
+  const init = { method, signal: controller.signal, credentials: 'include', headers: { 'Accept-Language': getLanguage(), ...headers } };
   if (accessToken) init.headers.Authorization = `Bearer ${accessToken}`;
   if (body instanceof FormData) init.body = body;
   else if (body !== undefined) {
@@ -36,8 +43,13 @@ async function send(path, { method = 'GET', body, headers = {}, signal } = {}) {
   try {
     res = await fetch(BASE + path, init);
   } catch (err) {
-    if (err.name === 'AbortError') throw err;
+    // The caller cancelled (navigation, a newer request): keep its AbortError.
+    if (signal?.aborted) throw err;
+    if (err.name === 'AbortError') throw new ApiError(0, 'TIMEOUT', 'The server took too long to answer');
     throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', forwardAbort);
   }
   const json = await res.json().catch(() => null);
   // A server error without a JSON body comes from the proxy: the backend is not running.

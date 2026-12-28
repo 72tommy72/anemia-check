@@ -63,14 +63,14 @@ export default function App() {
           </Route>
         </Route>
 
-        {/* Open to everyone */}
+        {/* Open to everyone: the same shell as login and register */}
         <Route element={<AuthLayout />}>
           <Route path="/check-email" element={<CheckEmail />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Route>
         <Route element={<PublicLayout />}>
           <Route path="/confirm-email" element={<ConfirmEmail />} />
           <Route path="/confirm-email-change" element={<EmailChanged />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
         </Route>
 
