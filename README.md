@@ -8,6 +8,9 @@ app_port: 7860
 pinned: false
 ---
 
+> **Started as my 2024 graduation project** ([graduation-project](https://github.com/72tommy72/graduation-project)), rebuilt in 2026: the app around the model, with accounts, photo upload and result history.
+
+
 # Anemia Check — الفرونت والباك والموديل
 
 | المجلد | المحتوى |
